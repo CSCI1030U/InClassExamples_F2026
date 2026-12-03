@@ -25,7 +25,17 @@ def threads():
 def processes():
     return list(ProcessPoolExecutor(4).map(count_primes, TASKS))
 
+# just for testing out map
+def to_celcius(fahrenheit):
+    return (fahrenheit - 32) * 5 / 9
+
 if __name__ == '__main__':
-    timed('sequential', sequential)
-    timed('threads', threads)
-    timed('processes', processes)
+    timed('sequential', sequential)  # one after the other
+    timed('threads', threads)        # each in its own thread
+    timed('processes', processes)    # each in its own process
+
+    # showing map() in a different context
+    # calls the function on every item in the list
+    temps_fahrenheit = [-10,0,10,20,30,40,50,60,70,80,90,100]
+    temps_celcius = map(to_celcius, temps_fahrenheit)
+    print(f'{list(temps_celcius) = }')
